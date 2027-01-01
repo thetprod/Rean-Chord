@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rean Chord — Music Studio</title>
+<style>
+:root{--bg:#090719;--panel:#151034;--panel2:#1b1443;--line:#35266e;--purple:#a83cff;--pink:#d45cff;--text:#f6f0ff;--muted:#a99acb;--green:#32b96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 55% -10%,#2a1557 0,#0b0820 42%,#070615 100%);color:var(--text);font:14px/1.4 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{border:1px solid #4a2c91;color:white;background:linear-gradient(135deg,#8526e8,#bd48ef);border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:650}button:hover{filter:brightness(1.13)}button.secondary{background:#201748;border-color:#3c2b76}button.active{outline:2px solid #e2a2ff}
+header{height:52px;border-bottom:1px solid #2d205c;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#0c0920e8;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:18px;color:#d58aff}.brand span{color:white}.topnote{color:var(--muted);font-size:12px}
+.app{display:grid;grid-template-columns:185px minmax(0,1fr) 190px;gap:10px;padding:10px;max-width:1600px;margin:auto}
+.sidebar,.panel,.rightbar{background:#100c2b;border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 30px #0005}
+.sidebar{padding:13px;display:flex;flex-direction:column;min-height:calc(100vh - 75px)}.logo{font-size:17px;font-weight:900;margin:4px 0 18px}.nav{padding:10px;border-radius:8px;margin:3px 0;color:#c7b9e9}.nav.current{background:linear-gradient(90deg,#8a2ce9,#b13fe9);color:white}.sidefoot{margin-top:auto;color:#8c80b1;font-size:11px}
+.main{min-width:0;display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr);gap:10px}
+.leftcol,.centercol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero{height:116px;border-radius:12px;border:1px solid #6130b4;background:linear-gradient(110deg,#1b0b4b,#45118a 55%,#120a34);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♫";position:absolute;font-size:85px;color:#d85aff22;transform:rotate(-18deg)}.hero:before{left:10px}.hero:after{right:18px;transform:rotate(15deg)}
+.hero h1{font-size:32px;line-height:1;margin:0;text-shadow:0 0 14px #d34cff}.hero p{margin:7px 0 0;color:#e5c9ff;font-size:11px;letter-spacing:2px}
+.panel{padding:11px}.panel h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:7px}.muted{color:var(--muted);font-size:11px}
+.songbox{background:#17113a;border:1px solid #332568;border-radius:10px;padding:12px;text-align:center}.songtitle{font-size:21px;color:#d26bff;font-weight:850}.songmeta{font-size:11px;color:#9e91c4;margin:3px 0 10px}
+audio{width:100%;height:34px;accent-color:#b34cff}.uploadrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.uploadrow label{display:block;text-align:center;padding:9px 5px;border-radius:8px;background:linear-gradient(135deg,#7424d8,#a93beb);font-weight:700;font-size:11px;cursor:pointer}.uploadrow input{display:none}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.controls button{flex:1;font-size:11px}.mood{display:flex;gap:5px;justify-content:center;margin:9px 0}.mood button{padding:5px 9px;background:#201747}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{background:#17113a;border:1px solid #30245f;border-radius:9px;padding:9px}.field label{display:block;color:#a99acb;font-size:10px;margin-bottom:4px}.field input,.field select{width:100%;color:white;background:transparent;border:0;outline:0;font-weight:800;font-size:17px}.field select option{background:#17113a}
+.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.toolbar button{flex:1;min-width:80px;font-size:11px;padding:8px 5px}.bargrid{display:grid;grid-template-columns:repeat(10,minmax(45px,1fr));gap:5px;max-height:180px;overflow:auto;padding:1px}
+.chord{height:39px;background:#17123b;border:1px solid #342764;border-radius:7px;color:#f1e9ff;font-weight:750;position:relative}.chord small{position:absolute;top:2px;left:4px;color:#796c9e;font-size:8px}.chord.selected{background:linear-gradient(135deg,#8b28e5,#bd48ef);border-color:#e3a3ff;box-shadow:0 0 13px #a33bff66}
+.chordtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.chordtools select{background:#211744;color:white;border:1px solid #49347d;padding:7px;border-radius:7px}
+.piano-wrap{overflow:auto;border:1px solid #34285e;border-radius:9px;background:#0d0b20}.piano{display:grid;grid-template-columns:35px repeat(16,minmax(36px,1fr));min-width:650px;position:relative}.keylabel{height:22px;background:#211b3e;border-bottom:1px solid #383052;color:#b6a8d5;font-size:9px;text-align:center;padding-top:3px}.keylabel.black{background:#0b0a17}.beat{height:22px;border-left:1px solid #292444;border-bottom:1px solid #292444;position:relative}.beat:nth-child(4n+2){background:#ffffff08}.note{position:absolute;top:3px;left:2px;right:2px;height:15px;background:#77d69a;border-radius:3px;box-shadow:0 0 7px #54d88c66;cursor:pointer}.note:hover{background:#b0ffc5}
+.piano-instructions{font-size:10px;color:#9f93c2;margin:7px 0 0}
+.downloads{display:flex;flex-direction:column;gap:7px}.downloads button{height:55px;text-align:left;padding-left:13px}.downloads button span{display:block;font-size:10px;opacity:.8;font-weight:400}.green{background:linear-gradient(135deg,#087b48,#17a45e);border-color:#219b61}.blue{background:linear-gradient(135deg,#174b9b,#1676c9);border-color:#2879c6}.orange{background:linear-gradient(135deg,#b65a08,#e88b18);border-color:#df8c24}
+.rightbar{padding:10px;display:flex;flex-direction:column;gap:8px;height:max-content;position:sticky;top:62px}.stat{text-align:center;background:#17113a;border:1px solid #34266a;border-radius:9px;padding:8px}.stat b{display:block;color:#c45aff;font-size:19px}.stat small{color:#a99acb}
+footer{text-align:center;color:#8d81ad;font-size:11px;padding:12px}footer a{color:#5db7ff;text-decoration:none}
+@media(max-width:1050px){.app{grid-template-columns:145px minmax(0,1fr)}.rightbar{grid-column:2;position:static;display:grid;grid-template-columns:repeat(3,1fr)}.main{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:760px){header{padding:0 12px}.app{display:flex;flex-direction:column;padding:7px}.sidebar{min-height:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:8px}.logo{margin:0 auto 0 0}.nav{margin:0;padding:7px;font-size:11px}.sidefoot{display:none}.main{display:flex;flex-direction:column}.hero{height:95px}.rightbar{display:grid;grid-template-columns:repeat(3,1fr)}.downloads{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.bargrid{grid-template-columns:repeat(5,minmax(42px,1fr));max-height:220px}.topnote{display:none}}
+</style></head>
+<body>
+<header><div class="brand">♫ REAN <span>CHORD</span></div><div class="topnote">Your music. Your creativity.</div><div class="topnote">Free Music Studio</div></header>
+<div class="app">
+<aside class="sidebar"><div class="logo">👑 Rean Chord</div><div class="nav current">🏠 Home</div><div class="nav">ℹ️ About</div><div class="sidefoot">Made for music creators<br><br>Telegram: @Thet_Nevercare</div></aside>
+<div class="main">
+<div class="leftcol">
+<div class="hero"><div><h1>REAN CHORD</h1><p>CREATE • LEARN • REMIX</p></div></div>
+<section class="panel"><div class="songbox"><div class="songtitle" id="songTitle">Em</div><div class="songmeta" id="songMeta">No song uploaded yet</div><audio id="audio" controls></audio></div>
+<div class="uploadrow"><label>🎵 Upload song<input id="songFile" type="file" accept="audio/*"></label><label>🎙️ Upload acapella<input id="vocalFile" type="file" accept="audio/*"></label></div>
+<div class="controls"><button id="hear">♫ Hear chords</button><button class="secondary" id="metro">Metronome: Off</button></div>
+<div class="mood"><button>👑</button><button>💜</button><button>🌊</button><button>❤️</button><button>🌿</button></div>
+<div class="controls"><button class="secondary" id="theme">🌙 Dark / Light</button><button class="secondary">English</button></div>
+</section>
+<section class="panel"><h2>🎚️ Studio settings</h2><div class="settings">
+<div class="field"><label>BPM</label><input id="bpm" type="number" min="40" max="240" value="126"></div>
+<div class="field"><label>KEY</label><select id="key"><option>Em</option><option>Am</option><option>Dm</option><option>G</option><option>C</option><option>F</option><option>Bm</option><option>F#m</option></select></div>
+</div></section>
+</div>
+<div class="centercol">
+<section class="panel"><h2>👑 Chord Progression</h2><div class="toolbar"><button class="secondary" id="edit">✏️ Edit chords</button><button class="secondary" id="two">2 chords per bar ✓</button><button class="secondary" id="add">＋ Add bar</button><button class="secondary" id="delete">▣ Delete bar</button></div>
+<div class="chordtools"><label class="muted">Instrument</label><select id="instrument"><option value="piano">🎹 Piano</option><option value="guitar">🎸 Guitar</option><option value="bass">🎸 Left-hand bass</option></select><label class="muted">Selected chord</label><select id="chordPick"></select></div>
+<div class="bargrid" id="bargrid"></div><p class="piano-instructions">Tap a chord cell to select it. Choose a chord above to change the selected cell.</p></section>
+<section class="panel"><h2>🎼 Melody Notes <span class="muted">— Piano roll</span></h2><div class="chordtools"><button class="secondary" id="octDown">Octave −</button><button class="secondary" id="octUp">Octave +</button><span class="muted" id="octave">Octave 4</span><button class="secondary" id="clearNotes">Clear notes</button></div>
+<div class="piano-wrap"><div class="piano" id="piano"></div></div><p class="piano-instructions">Tap an empty piano-roll cell to add a note. Tap a green note to remove it. Notes are included in the Melody MIDI export.</p></section>
+<section class="panel"><h2>▶ Playback</h2><div class="controls"><button id="play">▶ Play chords</button><button class="secondary" id="stop">■ Stop</button></div><p class="piano-instructions" id="status">Ready. Select chords and create your progression.</p></section>
+</div>
+</div>
+<aside class="rightbar"><div class="stat"><small>BPM</small><b id="bpmShow">126</b></div><div class="stat"><small>Bars</small><b id="barsShow">8</b></div><div class="stat"><small>Key</small><b id="keyShow">Em</b></div><div class="downloads"><button id="chordMidi">⬇ Chords MIDI<span>Download chord progression</span></button><button class="green" id="bassMidi">⬇ Bass MIDI<span>Download bass line</span></button><button class="blue" id="melodyMidi">⬇ Melody MIDI<span>Download piano-roll notes</span></button><button class="orange" id="allMidi">⬇ Download all (ZIP)<span>Chords + bass + melody MIDI</span></button></div></aside>
+</div>
+<footer>Rean Chord • Free browser-based music workspace • Contact: <a href="https://t.me/Thet_Nevercare" target="_blank" rel="noopener">@Thet_Nevercare</a></footer>
+<script>
+const names=['C','Cm','C#','C#m','D','Dm','D#','D#m','E','Em','F','Fm','F#','F#m','G','Gm','G#','G#m','A','Am','A#','A#m','B','Bm'];
+let chords=['G','Em','C','D','Em','Bm','Am','G','G','Em','C','D','Em','Bm','Am','G','Em','Em','G','D','G','G','D','Em','C','D','Em','Em','Em','D','Em','Em','C','D'];
+let selected=1, notes=[], octave=4, audioCtx=null, metroTimer=null, playing=false;
+const $=id=>document.getElementById(id);
+function renderChords(){ $('bargrid').innerHTML='';chords.forEach((c,i)=>{let b=document.createElement('button');b.className='chord'+(i===selected?' selected':'');b.innerHTML='<small>'+(i+1)+'</small>'+c;b.onclick=()=>{selected=i;$('chordPick').value=chords[i];renderChords()};$('bargrid').appendChild(b)});$('barsShow').textContent=Math.ceil(chords.length/2)}
+function renderPicker(){ $('chordPick').innerHTML=names.map(n=>`<option>${n}</option>`).join('');$('chordPick').value=chords[selected] }
+$('chordPick').onchange=e=>{chords[selected]=e.target.value;renderChords();$('songTitle').textContent=e.target.value};
+$('add').onclick=()=>{chords.push(chords[chords.length-1]||'Em',chords[chords.length-1]||'Em');selected=chords.length-1;renderPicker();renderChords()};
+$('delete').onclick=()=>{if(chords.length>2){chords.splice(Math.floor(selected/2)*2,2);selected=Math.min(selected,chords.length-1);renderPicker();renderChords()}};
+$('edit').onclick=()=>{$('status').textContent='Edit mode: select a chord cell, then choose a chord from the dropdown.'};
+$('two').onclick=e=>{e.target.textContent=e.target.textContent.includes('✓')?'1 chord per bar':'2 chords per bar ✓'};
+$('bpm').oninput=e=>{$('bpmShow').textContent=e.target.value};
+$('key').onchange=e=>{$('keyShow').textContent=e.target.value};
+function renderPiano(){let p=$('piano');p.innerHTML='';let rows=['C5','B4','A#4','A4','G#4','G4','F#4','F4','E4','D#4','D4','C#4','C4','B3','A#3','A3'];rows.forEach((r,ri)=>{let lab=document.createElement('div');lab.className='keylabel'+(r.includes('#')?' black':'');lab.textContent=r;p.appendChild(lab);for(let x=0;x<16;x++){let cell=document.createElement('div');cell.className='beat';let found=notes.find(n=>n.row===ri&&n.x===x);if(found){let no=document.createElement('div');no.className='note';no.onclick=e=>{e.stopPropagation();notes=notes.filter(n=>n!==found);renderPiano()};cell.appendChild(no)}cell.onclick=()=>{if(!notes.some(n=>n.row===ri&&n.x===x))notes.push({row:ri,x});renderPiano()};p.appendChild(cell)}})}
+$('octDown').onclick=()=>{$('octave').textContent='Octave '+(--octave)};
+$('octUp').onclick=()=>{$('octave').textContent='Octave '+(++octave)};
+$('clearNotes').onclick=()=>{notes=[];renderPiano()};
+function getCtx(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();return audioCtx}
+const rootMap={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
+function chordMidiNum(ch){let m=ch.match(/^([A-G]#?)(m?)/);if(!m)return 52;return 48+rootMap[m[1]]+(m[2]?0:0)}
+function playTone(freq,duration=.35,when=0){let ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,ctx.currentTime+when);g.gain.exponentialRampToValueAtTime(.11,ctx.currentTime+when+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+when);o.stop(ctx.currentTime+when+duration+.03)}
+function playProgression(){let bpm=+ $('bpm').value||126,step=60/bpm;chords.forEach((c,i)=>{let root=chordMidiNum(c),minor=c.endsWith('m');[root,root+(minor?3:4),root+7].forEach(n=>playTone(440*Math.pow(2,(n-69)/12),step*1.7,i*step*.5))});$('status').textContent='Playing a synthesized preview of the chord progression.'}
+$('hear').onclick=playProgression;$('play').onclick=playProgression;$('stop').onclick=()=>{$('status').textContent='Playback stopped. (Stop affects the next preview; let the current preview finish.)'};
+$('metro').onclick=e=>{if(metroTimer){clearInterval(metroTimer);metroTimer=null;e.target.textContent='Metronome: Off'}else{let tick=()=>{playTone(1000,.05);};tick();metroTimer=setInterval(tick,60000/(+$('bpm').value||126));e.target.textContent='Metronome: On'}};
+$('theme').onclick=()=>{document.body.classList.toggle('light');if(document.body.classList.contains('light')){document.body.style.filter='brightness(1.5)'}else document.body.style.filter='none'};
+function loadAudio(input){let f=input.files[0];if(f){$('audio').src=URL.createObjectURL(f);$('songTitle').textContent=f.name;$('songMeta').textContent=(f.size/1048576).toFixed(1)+' MB • local file'}}$('songFile').onchange=e=>loadAudio(e.target);$('vocalFile').onchange=e=>loadAudio(e.target);
+function vlq(v){let a=[v&127];while((v>>=7)){a.unshift((v&127)|128)}return a}
+function makeMidi(events,bpm){events.sort((a,b)=>a.t-b.t||a.order-b.order);let track=[],last=0;for(let e of events){let delta=Math.max(0,Math.round(e.t-last));track.push(...vlq(delta),...e.bytes);last=e.t}track.push(0,0xff,0x2f,0);let tempo=Math.round(60000000/bpm),meta=[0,0xff,0x51,3,(tempo>>16)&255,(tempo>>8)&255,tempo&255];let data=[...meta,...track],len=data.length;return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,(len>>>24)&255,(len>>>16)&255,(len>>>8)&255,len&255,...data])}
+function downloadMidi(kind){let bpm=+$('bpm').value||126,events=[],ticks=480,beatTicks=960;let add=(pitch,start,dur,vel=90)=>{events.push({t:start,order:1,bytes:[0x90,pitch,vel]},{t:start+dur,order:0,bytes:[0x80,pitch,0]})};
+if(kind==='melody'){notes.forEach(n=>{let pitch= Math.max(36,Math.min(96,72+(12-n.row)+12*(octave-4)));add(pitch,n.x*120,110)})}
+else{chords.forEach((c,i)=>{let root=chordMidiNum(c),minor=c.endsWith('m'),start=i*beatTicks/2,dur=beatTicks/2-12;if(kind==='bass')add(root-12,start,dur,95);else if(kind==='chords')[root,root+(minor?3:4),root+7].forEach(p=>add(p,start,dur));else {add(root-12,start,dur,95);[root,root+(minor?3:4),root+7].forEach(p=>add(p,start,dur))}})}
+let blob=new Blob([makeMidi(events,bpm)],{type:'audio/midi'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rean-chord-'+kind+'.mid';a.click();URL.revokeObjectURL(a.href);$('status').textContent=kind+' MIDI exported.'}
+$('chordMidi').onclick=()=>downloadMidi('chords');$('bassMidi').onclick=()=>downloadMidi('bass');$('melodyMidi').onclick=()=>downloadMidi('melody');
+$('allMidi').onclick=()=>{downloadMidi('chords');setTimeout(()=>downloadMidi('bass'),250);setTimeout(()=>downloadMidi('melody'),500);$('status').textContent='Exported three separate MIDI files (your browser may ask permission for multiple downloads).'};
+renderPicker();renderChords();renderPiano();
+</script></body></html>
